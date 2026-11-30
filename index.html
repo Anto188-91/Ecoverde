@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoVerde: productos sustentables para incorporar hábitos de consumo responsables y cuidar el planeta.">
+  <meta name="keywords" content="EcoVerde, productos sustentables, consumo responsable, reutilizables, ecológicos">
+  <meta name="author" content="EcoVerde">
+  <meta name="theme-color" content="#285943">
+  <title>EcoVerde | Productos sustentables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header id="inicio">
+    <div class="container py-3">
+      <a class="marca" href="#inicio" aria-label="EcoVerde, ir al inicio"><h1>EcoVerde</h1></a>
+      <p class="mb-3">Pequeños cambios, grandes impactos.</p>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#carrito">Carrito <span class="cart-counter" id="contador-carrito" aria-live="polite">0</span></a></li>
+          <li><a href="#resenas">Reseñas</a></li><li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-contenido">
+        <h2>Elegí un futuro más sustentable</h2>
+        <p>Encontrá alternativas reutilizables y elegí consumir de una manera más consciente.</p>
+        <a class="boton" href="#productos">Conocé nuestros productos</a>
+      </div>
+    </section>
+    <section id="nosotros" class="seccion">
+      <div class="container">
+        <h2>Sobre EcoVerde</h2>
+        <p class="texto-centro">EcoVerde es un proyecto dedicado a promover hábitos de consumo responsables mediante productos reutilizables, ecológicos y duraderos.</p>
+        <p class="texto-centro">Creemos que pequeñas acciones cotidianas pueden generar un impacto positivo en nuestro entorno.</p>
+        <div class="multimedia"><iframe src="https://www.youtube.com/embed/KnjNKL5iV50" title="Video sobre reciclaje y cuidado del medioambiente" loading="lazy" allowfullscreen></iframe></div>
+      </div>
+    </section>
+    <section id="productos" class="seccion productos-seccion">
+      <div class="container">
+        <h2>Productos sustentables</h2>
+        <p class="texto-centro">Explorá nuestro catálogo y sumá hábitos más conscientes a tu día a día.</p>
+        <p id="estado-productos" class="estado-productos" role="status" aria-live="polite">Cargando productos...</p>
+        <div id="lista-productos" class="productos" aria-label="Catálogo de productos"></div>
+      </div>
+    </section>
+    <section id="carrito" class="seccion carrito-seccion">
+      <div class="container">
+        <h2>Tu carrito</h2>
+        <p class="texto-centro">Revisá tus productos antes de finalizar tu compra.</p>
+        <div id="contenido-carrito" class="contenido-carrito" aria-live="polite"><p class="carrito-vacio">Todavía no agregaste productos al carrito.</p></div>
+        <div class="carrito-resumen">
+          <p class="total-compra">Total: <strong id="total-carrito">$0,00</strong></p>
+          <button type="button" class="boton boton-secundario" id="vaciar-carrito">Vaciar carrito</button>
+          <button type="button" class="boton" id="finalizar-compra">Finalizar compra</button>
+          <p id="mensaje-compra" class="mensaje-compra" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <section id="resenas" class="seccion">
+      <div class="container">
+        <h2>Reseñas</h2>
+        <div class="resenas">
+          <article class="resena"><div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div><p>“Me encantó la propuesta de EcoVerde. Elegir productos reutilizables se convirtió en parte de mi rutina.”</p><h3>— Sofía</h3></article>
+          <article class="resena"><div class="estrellas" aria-label="5 de 5 estrellas">★★★★★</div><p>“Una manera sencilla de empezar a incorporar hábitos más responsables.”</p><h3>— Martín</h3></article>
+          <article class="resena"><div class="estrellas" aria-label="4 de 5 estrellas">★★★★☆</div><p>“Productos prácticos y una propuesta que invita a cuidar el medioambiente.”</p><h3>— Valentina</h3></article>
+        </div>
+      </div>
+    </section>
+    <section id="contacto" class="seccion contacto-seccion">
+      <div class="container">
+        <h2>Contacto</h2>
+        <p class="texto-centro">¿Querés saber más sobre nuestros productos? Escribinos.</p>
+        <form action="https://formspree.io/f/mgaooaln" method="POST" class="formulario" id="formulario-contacto">
+          <div class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required minlength="2"></div>
+          <div class="campo"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" placeholder="tuemail@email.com" autocomplete="email" required></div>
+          <div class="campo"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribí tu mensaje..." required minlength="10"></textarea></div>
+          <button type="submit" class="boton">Enviar mensaje</button>
+          <p id="estado-formulario" class="estado-formulario" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><h2>EcoVerde</h2><p>Construyamos juntos un futuro más sustentable.</p><p class="copyright">© 2026 EcoVerde. Proyecto educativo.</p></div></footer>
+</body>
+</html>
